@@ -18,14 +18,16 @@ The processing steps required to take the raw input, filter on desired messages,
 
 ## Flattening the XML into CSV
 
-Usage: python TBFM_XML_flatten_to_CSV.py <input directory> --outdir <output directory>
+**Usage**: python TBFM_XML_flatten_to_CSV.py <input directory> --outdir <output directory>
+
 If the output directory is omitted, the files will be written to the local directory
 This python script takes the raw TBFM SWIM XML messages, pulls out a subset of messages that are used to describe specific flights that are a part of the system (“AIR” messages) and stores the output in a CSV format for later processing.
 
 ## Creating a Summary Dataset 
 To create a summary dataset from the individual flight messages, it is assumed that the prior step flattening step has been completed.
 
-Usage: python create_daily_TBFM_summary.py <input directory> <target_date> --outdir <output directory>
+**Usage**: python create_daily_TBFM_summary.py <input directory> <target_date> --outdir <output directory>
+
 If the output directory is omitted, the files will be written to the local directory
 The target date parameter takes the format “20191101”.
 This python script consolidates message information by overwriting the latest information in a single record that is printed once the entire day has been parsed. This uses the flights id, tmaid, origin airport and destination airport for unique identification. In addition to keeping the latest information in each record, a few other attributes are computed that give insights into changes to the 'std' value.
@@ -33,7 +35,8 @@ This python script consolidates message information by overwriting the latest in
 ## Create a Dataset from the Summary
 There are many different uses of the FAA's TBFM system in operations. Certain data elements are populated only in certain modes of operation. The purpose of this next script is to provide a couple of examples that help illustrate how to consume the daily summary and create a targeted dataset (for later analysis).
 
-Usage: python create_tbfm_dataset_from_summary.py <input directory> --outdir <output directory>
+**Usage**: python create_tbfm_dataset_from_summary.py <input directory> --outdir <output directory>
+
 If the output directory is omitted, the files will be written to the local directory.
 This python script ingests the step2 output discussed above into a pandas dataframe, winnows down the dataset to a subset of the overall records that are used for later analysis. 
 
