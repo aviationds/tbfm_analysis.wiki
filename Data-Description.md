@@ -1,4 +1,4 @@
-The output data from these steps are generally intended as a **starting point** for more advanced analytics.
+The output data from these steps are generally intended as a **starting point** for more advanced analysis.
 
 The FAA has provided an operational context document that describes each feature in this dataset. 
 
